@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container" class="page_form">
+
+        <h2 class="form_title">Ajouter une personne</h2>
+
+        {# Message d'erreur affiché seulement s'il existe (condition Jinja : slide 140) #}
+        {% if erreur %}
+        <p class="form_error">{{ erreur }}</p>
+        {% endif %}
+
+        <!-- Exo 12 : Action="/addPerson" Method="POST" (slides 131 et 132) -->
+        <form action="/addPerson" method="POST" id="form_container" class="form_vertical">
+            <div class="form_group">
+                <label class="form_label" for="form_nom">Nom:</label>
+                <!-- name="valNom" : clé lue par request.form["valNom"] (slide 132) -->
+                <input type="text" id="form_nom" name="valNom" class="form_field"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_prenom">Prénom:</label>
+                <input type="text" id="form_prenom" name="valPrenom" class="form_field"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_points">Points:</label>
+                <input type="number" id="form_points" name="valPoints" class="form_field"/>
+            </div>
+
+            <div id="container_btn" class="btn_center">
+                <button type="submit" class="btn-add">Ajouter</button>
+                <!-- Annuler : retour à la route "/" sans rien envoyer -->
+                <a class="btn-cancel" href="/">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

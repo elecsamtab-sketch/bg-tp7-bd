@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container" class="page_form">
+
+        <h2 class="form_title">Console Tableau (JSON)</h2>
+
+        <!-- JSON {data, lignes, points} construit dans app.py à partir de MySQL (slides 128 et 134) -->
+        <pre id="json_data">{{ texte_json }}</pre>
+
+        <div id="container_btn" class="btn_center">
+            <a class="btn-cancel" href="/">Retour</a>
+        </div>
+    </div>
+
+    <!-- Affiche aussi le JSON dans la console du navigateur ("tojson" : filtre Jinja) -->
+    <script>
+        console.log(JSON.parse({{ texte_json | tojson }}));
+    </script>
+</body>
+</html>

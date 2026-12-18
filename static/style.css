@@ -1,0 +1,131 @@
+/* ============================================================
+   style.css - CRUD-Persons (TP7 Flask + MySQL)
+   Fichier placé dans le dossier "static" (arborescence Flask : slide 115)
+   ============================================================ */
+
+body {
+    background: #f4f4f4;
+}
+
+/* Conteneur : centré horizontalement, police Calibri en premier choix */
+#table_container {
+    width: 70%;
+    margin: 40px auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    font-family: Calibri, Arial, sans-serif;
+}
+
+/* ---------- Tableau ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background: #007bbd;
+    color: #fff;
+    padding: 10px;
+    font-size: 14px;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e3e3e3;
+    font-size: 14px;
+}
+tbody tr:hover { background: #f1f8fc; }
+
+/* Classes affectées aux colonnes */
+.col_number { width: 70px; text-align: center; }
+.col_text   { text-align: left; padding-left: 12px; }
+.col_chkbox { width: 80px; text-align: center; }
+
+/* ---------- Espace "Résumé" ---------- */
+#container_summary {
+    display: flex;
+    justify-content: space-between;
+    background: #eee;
+    padding: 0 12px;
+    font-size: 14px;
+}
+#container_summary p { margin: 10px 0; }
+
+/* ---------- Formulaires ---------- */
+#form_container {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+.form_group { display: flex; align-items: center; gap: 6px; }
+.form_label { font-weight: bold; font-size: 13px; }
+.form_field { width: 160px; padding: 4px; border: 1px solid #777; }
+
+/* Pages formAdd / formDelete / dataJson : conteneur plus étroit, champs en colonne */
+.page_form { width: 420px; }
+.form_title {
+    margin: 0;
+    padding: 14px 12px;
+    background: #007bbd;
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+}
+.form_vertical { flex-direction: column; align-items: stretch; border-bottom: none; }
+.form_vertical .form_group { justify-content: space-between; }
+.form_vertical .form_field { width: 230px; }
+.form_error {
+    margin: 0;
+    padding: 10px 12px;
+    background: #ffe5e5;
+    color: #b00000;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Affichage du JSON */
+#json_data {
+    margin: 0;
+    padding: 12px;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+/* ---------- Boutons ---------- */
+#container_btn {
+    text-align: right;
+    padding: 12px;
+}
+.btn_center { text-align: center; }
+
+/* Les boutons sont des liens <a> ou des <button> : même apparence */
+.btn-add, .btn-del, .btn-consol, .btn-cancel {
+    display: inline-block;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 7px 10px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+.btn-add    { background: #00b400; }   /* Ajouter */
+.btn-del    { background: #ff0000; }   /* Supprimer */
+.btn-consol { background: #bf8f00; }   /* Console Tableau */
+.btn-cancel { background: #007bbd; }   /* Annuler / Retour */
+.btn-edit   { background: #000000; }   /* Modifier */
+.btn-edit {
+    display: inline-block;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 7px 10px;
+    margin-left: 6px;
+    cursor: pointer;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD-Persons - Flask + MySQL</title>
+    <!-- CSS dans le dossier "static" (arborescence Flask : slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                {# Boucle Jinja sur la liste "persons" lue dans MySQL par app.py (slides 140 et 141, Exo 15) #}
+                {% for person in persons %}
+                <tr class="row">
+                    {# N° = id de la personne dans la table person : c'est lui qu'on saisit pour modifier/supprimer #}
+                    <td class="col_number">{{ person.id }}</td>
+                    {# Double accolades : affichage d'une valeur (slides 128 et 134) #}
+                    <td class="col_text">{{ person.nom }}</td>
+                    <td class="col_text">{{ person.prenom }}</td>
+                    <td class="col_number">{{ person.points }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Espace "Résumé" -->
+        <div id="container_summary">
+            <p id="p1">{{ lignes }} ligne(s)</p>
+            <p id="p2"></p>
+            <p id="p3">Total point(s)= {{ total_points }}</p>
+        </div>
+
+        <!-- Boutons de contrôle : chaque lien appelle une route Flask (slides 105 à 108) -->
+        <div id="container_btn">
+            <a class="btn-consol" href="/dataJson">Console Tableau</a>
+            <a class="btn-del" href="/formDelete">Supprimer</a>
+            <a class="btn-edit" href="/formUpdate">Modifier</a>
+            <a class="btn-add" href="/formAdd">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>
